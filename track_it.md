@@ -2,7 +2,7 @@
 
 // WRITE legal disclaimer
 
-// import module Currenctly no modules needed
+// import module Currenctly only colorama needed
 
 // import all function called below
 
@@ -10,7 +10,7 @@ DECLARE track_it()
 
 PRINT a welcome banner
 
-CALL parameters() no arguments / no return
+DATA = CALL parameters() no arguments / no return
     >>> function that create parameters class
 
 CALL user_input(parameters) no return
