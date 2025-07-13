@@ -44,6 +44,7 @@ from user_input import user_input
 # MAIN FUNCTION
 ###################################
 
+
 def track_it():
 
     init(autoreset=True)    # reset to default color/mode output
@@ -62,6 +63,8 @@ def track_it():
     data = parameters()        # call the function responsible to store global parameters
     user_input(data.parameters)  # call the function responsible to ask user inputs and validates them      
 
+def main():
+    track_it()
 
-    if __name__ == "__main__":
-        track_it()
+if __name__ == "__main__":
+    main()
