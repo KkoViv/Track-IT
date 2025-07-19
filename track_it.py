@@ -62,7 +62,7 @@ def track_it():
 # END welcome banner
 
     data = parameters()        # call the function responsible to store global parameters
-    user_input(data.parameters)  # call the function responsible to ask user inputs and validates them      
+    user_input(data)  # call the function responsible to ask user inputs and validates them      
 
     '''
     THIS IS JUST A PLACEHOLDER FOR FUTURE DEVELOPEMENT
