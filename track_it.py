@@ -39,6 +39,7 @@ from colorama import Fore, Style, Back, init
 from bye_bye import bye_bye
 from parameters import parameters
 from user_input import user_input
+from normal_mode import normal_mode
 
 ###################################
 # MAIN FUNCTION
@@ -62,6 +63,17 @@ def track_it():
 
     data = parameters()        # call the function responsible to store global parameters
     user_input(data.parameters)  # call the function responsible to ask user inputs and validates them      
+
+    '''
+    THIS IS JUST A PLACEHOLDER FOR FUTURE DEVELOPEMENT
+    if data.interactive_mode == True:
+        interactive()
+    else:
+        normal_mode()
+    '''
+
+    normal_mode()       # enter in the function that performs tracking
+    bye_bye()           # exit the program
 
 def main():
     track_it()
