@@ -63,24 +63,44 @@ def track_it():
 
     data = parameters()        # call the function responsible to store global parameters
 
-    '''
-    THIS IS JUST A PLACEHOLDER FOR FUTURE DEVELOPEMENT
-    
-    ENTER in a while true
-    RETRIVE INPUT "Interactive or Normal?"
-    CHECK the input i/n
-    RIGHT update interactive boolean 
-        exit the loop
-    WRONG ask again
-    
-    if data.interactive_mode == True:
-        interactive()
-    else:
-        normal_mode()
-    '''
 
-    normal_mode(data)       # enter in the function that retrive data and performs tracking
-    bye_bye()           # exit the program
+    while True:
+        
+        #THIS IS JUST A PLACEHOLDER FOR FUTURE DEVELOPEMENT
+        
+        #ENTER in a while true
+        #RETRIVE INPUT "Interactive or Normal?"
+        #CHECK the input i/n
+        #RIGHT update interactive boolean 
+        #    exit the loop
+        #WRONG ask again
+        
+        #if data.interactive_mode == True:
+        #    interactive()
+        #else:
+        #    normal_mode()
+
+
+        normal_mode(data)       # enter in the function that retrive data and performs tracking
+        
+        while True:
+            new_run = input(
+                f"{Fore.YELLOW}"
+                "Do you want to perform another tracking? ("
+                f"{Fore.GREEN}{Style.BRIGHT}Y{Style.RESET_ALL}es or "
+                f"{Fore.GREEN}{Style.BRIGHT}N{Style.RESET_ALL}o )"
+                ).lower()
+            if new_run == "y":
+                break               # exit the loop starting a new interaction
+            elif new_run == "n":
+                bye_bye()           # exit the program
+            else:
+                print(
+                    f"{Fore.YELLOW}The only valid inputs are {Style.RESET_ALL}"
+                    f"{Fore.GREEN}{Style.BRIGHT}Y{Style.RESET_ALL}es or "
+                    f"{Fore.GREEN}{Style.BRIGHT}N{Style.RESET_ALL}o )"
+                    )
+                continue       
 
 def main():
     track_it()
