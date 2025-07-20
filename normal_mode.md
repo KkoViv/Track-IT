@@ -8,7 +8,7 @@
 ###################################
 
 IMPORT colorama to format answer and warning
-IMPORT socket to check IP target
+IMPORT ipaddress to check IP target
 
 ###################################
 # IMPORTED functions
@@ -27,8 +27,9 @@ DEFINE THE FUNCTION that receives data from track_it()
 LOOP boolean while
     TRY:
         ASK input to fill target_ip
-        CHECK BY .aton the input
-        UPDATE data.target_ip
+        CHECK BY ipdddress on the input
+            IF valid
+                UPDATE data.target_ip
         BREAK
     EXCEPT:
         PRINT a warning about invalid ip address
