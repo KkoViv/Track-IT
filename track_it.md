@@ -15,6 +15,13 @@ DATA = CALL parameters() no arguments / no return
 
 // TO DO when iteractive mode will be added
 
+ENTER in a while true
+    RETRIVE INPUT "Interactive or Normal?"
+    CHECK the input i/n
+    RIGHT update interactive boolean 
+        exit the loop
+    WRONG ask again
+
 IF the interactive mode is True
     CALL interactive() no return
         >>> the function that manage interactive mode >>> socket/packet creation in user input loop -> output -> save the output.

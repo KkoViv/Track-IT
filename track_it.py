@@ -65,6 +65,14 @@ def track_it():
 
     '''
     THIS IS JUST A PLACEHOLDER FOR FUTURE DEVELOPEMENT
+    
+    ENTER in a while true
+    RETRIVE INPUT "Interactive or Normal?"
+    CHECK the input i/n
+    RIGHT update interactive boolean 
+        exit the loop
+    WRONG ask again
+    
     if data.interactive_mode == True:
         interactive()
     else:
