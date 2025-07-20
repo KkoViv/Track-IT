@@ -13,9 +13,6 @@ PRINT a welcome banner
 DATA = CALL parameters() no arguments / no return
     >>> function that create parameters class
 
-CALL user_input(parameters) no return
-    >>> function that ask inputs, validate them and store them
-
 // TO DO when iteractive mode will be added
 
 IF the interactive mode is True
@@ -27,7 +24,7 @@ ELSE
 // exit TO DO
 
 CALL normal_mode(parameters) no return
-        >>> the function that manage the not interactive mode >>> socket/packet creation inside a for loop inside the TTL range -> output -> save the output
+        >>> the function that manage the not interactive mode >>> retrive user input, socket/packet creation inside a for loop inside the TTL range -> output -> save the output
 
 CALL bye_bye() no arguments / no return
     >>> function that provides a good exit from the program
