@@ -25,7 +25,7 @@ DECLARE the function
 	# packet_type = None
 	# TTL_range = []
 	# UDP_port = 55783 
-	# answer_dict = []
+	# answer_dict = {} # store the output from print response the first value is the TTL value the second the values passed to read response
 
 THINK about code/type_dict = 
 

@@ -25,7 +25,7 @@ class Parameters:
         self.packet_type = None
         self.TTL_range = []
         self.UDP_port = 50980
-        self.answer_dict = []
+        self.answer_dict = {}
         self.icmp_dict =  {
             (0, 0): "Echo Reply - No Code Definition",
             (3, 0): "Destination Unreachable - Net Unreachable",

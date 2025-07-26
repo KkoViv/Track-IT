@@ -1,8 +1,102 @@
-# !!!!!!!! The below function is not called by the main function    
-#send_recv(parameters) # using the sockets in parameters class send and receive packet handling 
+# PROGRAM NAME: track_it
+# FUNCTION NAME: send_recv.py
+# PARAMETERS: data
+# PURPOSE: Send/Recv the packets to check the netowrok topology 
 
-#    ????????????? better to use a send function and a receptacle to avoid tricky time-out handling? We can use the unix time to calculate time beetween sending and receiving?
-#
-#   Uses the stored socket in the class to send the crafted packet with current TTL.
-#    Waits for a response or times out.
-#    Processes reply: ICMP Time Exceeded or Echo Reply.
+###################################
+# IMPORTED MODULES
+###################################
+
+# socket to create socket
+# colorama to format possible warnings
+# time to manage a waiting time between sent packets and his answers
+
+###################################
+# IMPORTED FUNCTIONS
+###################################
+
+# create_packet
+# print_response
+
+###################################
+# CORE FUNCTION
+###################################
+
+
+def FUNCTION_NAME():
+	"""
+    This function sends n°packets to a target increasing the TTL value for every packets.
+
+    The received ICMP responses allows the user to track the path of a packet between host and target drawing the network.
+
+    To reach his targets the function:
+    - creates a socket responsible to send packets
+    - creates a socket responsible to receive the answers stored in a class parameters.
+    - calls a function that creates packets to send.
+
+    Parameters:
+        data (Data Class): An object containing tracking parameters and user inputs.
+
+    No return value;
+	"""
+    # create the sender socket
+
+    # True while loop
+        # warn_flag = 0 # simple counter
+        # try:
+            # warn_flag =+ 1 # increase warn_flag at every try 
+            # create the sender socket by data parameters
+            # break
+        # except:
+            # if warn_flag >= 3:
+
+                # inform user that the socket creation fails too much time
+                # bye_bye
+            # else:
+                continue
+
+    # create the receiver socket
+    
+    # True while loop
+        # warn_flag = 0 # simple counter
+        # try:
+            # warn_flag =+ 1 # increase warn_flag at every try 
+            # create the sender socket by data parameters
+            # break
+        # except:
+            # if warn_flag >= 3:
+
+                # inform user that the socket creation fails too much time
+                # bye_bye
+            # else:
+                continue
+
+    # Start sending packets to the target
+
+    # with send socket and recv socket :
+
+        # for x in range(data.TTL_RANGE)
+            # packet = call create.packet(x, data)
+            
+            # try:
+                # use socket to send the packet
+                # start the timer for the RTT       
+            # except OSError
+                # inform user that something went wron in the delivery
+
+            # try:
+                # answer.timeout = ???
+                # response, device_ip = read response
+                # stop the timee for the RTT
+                # calculate the RTT 
+                # print_response (response, device, x, RTT, data )
+            # except socket_time-out
+                # print_response ("*", "*" , x, RTT, data )
+
+
+
+    
+
+
+
+
