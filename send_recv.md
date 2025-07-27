@@ -15,8 +15,8 @@
 # IMPORTED FUNCTIONS
 ###################################
 
-# create_packet
 # print_response
+# bye_bye
 
 ###################################
 # CORE FUNCTION
@@ -39,10 +39,20 @@ def FUNCTION_NAME():
 
     No return value;
 	"""
-    # create the sender socket
 
+    # define the socket protocol as variable
+
+    # if self.packet_type = ICMP
+        # s_protocol = socket.IPPROTO_ICMP
+    # else:
+        # s_protocol = socket.IPPROTO_UDP
+ 
+
+    # create the sender socket
+    
+    # warn_flag = 0 # simple counter
     # True while loop
-        # warn_flag = 0 # simple counter
+
         # try:
             # warn_flag =+ 1 # increase warn_flag at every try 
             # create the sender socket by data parameters
@@ -56,12 +66,13 @@ def FUNCTION_NAME():
                 continue
 
     # create the receiver socket
-    
+
+    # warn_flag = 0 # simple counter 
     # True while loop
-        # warn_flag = 0 # simple counter
+
         # try:
             # warn_flag =+ 1 # increase warn_flag at every try 
-            # create the sender socket by data parameters
+            # create the receiver socket by data parameters
             # break
         # except:
             # if warn_flag >= 3:
@@ -74,6 +85,8 @@ def FUNCTION_NAME():
     # Start sending packets to the target
 
     # with send socket and recv socket :
+
+    INTRODUCE TTL hanlding via setsockopt in the for loop 
 
         # for x in range(data.TTL_RANGE)
             # packet = call create.packet(x, data)
