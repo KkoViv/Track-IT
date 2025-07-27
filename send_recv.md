@@ -44,8 +44,10 @@ def FUNCTION_NAME():
 
     # if self.packet_type = ICMP
         # s_protocol = socket.IPPROTO_ICMP
+        # create tuple for sendto
     # else:
         # s_protocol = socket.IPPROTO_UDP
+        # create tuple for sendto
  
 
     # create the sender socket
@@ -89,9 +91,9 @@ def FUNCTION_NAME():
     INTRODUCE TTL hanlding via setsockopt in the for loop 
 
         # for x in range(data.TTL_RANGE)
-            # packet = call create.packet(x, data)
             
             # try:
+                # handle TTL by setsockopt; the value is x
                 # use socket to send the packet
                 # start the timer for the RTT       
             # except OSError

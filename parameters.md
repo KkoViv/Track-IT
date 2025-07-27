@@ -23,6 +23,7 @@ DECLARE the function
 	# interactive_mode = None
     # target_ip = None
 	# packet_type = None
+	# payload = b'ABCDEFGHIJKLMNOP'  # 16-byte fixed padding
 	# TTL_range = []
 	# UDP_port = 55783 
 	# answer_dict = {} # store the output from print response the first value is the TTL value the second the values passed to read response

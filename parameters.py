@@ -23,6 +23,7 @@ class Parameters:
         self.interactive_mode = None
         self.target_ip = None
         self.packet_type = None
+        self.pad_load = b'ABCDEFGHIJKLMNOP'  # 16-byte fixed padding
         self.TTL_range = []
         self.UDP_port = 50980
         self.answer_dict = {}

@@ -44,8 +44,10 @@ def send_recv(data,):
     
     if data.packet_type == "ICMP":
         s_protocol = socket.IPPROTO_ICMP
+        address_tuple = (data.target_ip, 0) # tuple used by socket.sendto(bytes, address)
     else:
         s_protocol = socket.IPPROTO_UDP
+        address_tuple = (data.target_ip, data.UDP_port) # tuple used by socket.sendto(bytes, address)
 
     warn_flag = 0 # simple counter
     while True:     # create the sender socket
@@ -87,14 +89,14 @@ def send_recv(data,):
 
     # Start sending packets to the target
 
-    # with send socket and recv socket :
+        with sender, answer:
 
-        # for x in range(data.TTL_RANGE)
-            # packet = call create.packet(x, data)
+            for x in range(data.TTL_RANGE):
             
-            # try:
-                # use socket to send the packet
-                # start the timer for the RTT       
+                try:
+                    sender.setsockopt(socket.IPPROTO_IP, socket.IP_TTL, x)
+                    sender.sendto(data.pad_load, address_tuple)#use socket to send the packet
+                    start = time.time() # start the timer for the RTT       
             # except OSError
                 # inform user that something went wron in the delivery
 
