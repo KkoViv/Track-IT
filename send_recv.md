@@ -40,6 +40,7 @@ def FUNCTION_NAME():
     No return value;
 	"""
 
+    # colorama init 
     # define the socket protocol as variable
 
     # if self.packet_type = ICMP
@@ -88,16 +89,26 @@ def FUNCTION_NAME():
 
     # with send socket and recv socket :
 
-    INTRODUCE TTL hanlding via setsockopt in the for loop 
+        # warn_flag = 0 # simple counter
 
-        # for x in range(data.TTL_RANGE)
+        # for x in range(data.TTL_RANGE +1)
             
             # try:
                 # handle TTL by setsockopt; the value is x
                 # use socket to send the packet
-                # start the timer for the RTT       
+                # start the timer for the RTT
+                #reset the warn_flag    
             # except OSError
-                # inform user that something went wron in the delivery
+                        # except:
+            # if warn_flag >= 3:
+
+                #  inform user that something went wrong in the delivery
+                # bye_bye
+            # else:
+                continue
+            
+             # Start receiving packets from the target
+
 
             # try:
                 # answer.timeout = ???

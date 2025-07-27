@@ -40,6 +40,7 @@ def send_recv(data,):
     No return value;
     """
 
+    init(autoreset=True)    # reset to default color/mode output
     # define the socket protocol as variable
     
     if data.packet_type == "ICMP":
@@ -91,23 +92,39 @@ def send_recv(data,):
 
         with sender, answer:
 
-            for x in range(data.TTL_RANGE):
+            warn_flag = 0 # simple counter
             
+            for x in range(data.TTL_range[0], data.TTL_range[1] + 1):
+                
                 try:
+                    warn_flag += 1
                     sender.setsockopt(socket.IPPROTO_IP, socket.IP_TTL, x)
                     sender.sendto(data.pad_load, address_tuple)#use socket to send the packet
                     start = time.time() # start the timer for the RTT       
-            # except OSError
-                # inform user that something went wron in the delivery
+                    warn_flag = 0 # simple counter
 
-            # try:
-                # answer.timeout = ???
-                # response, device_ip = read response
-                # stop the timee for the RTT
-                # calculate the RTT 
-                # print_response (response, device, x, RTT, data )
-            # except socket_time-out
-                # print_response ("*", "*" , x, RTT, data )
+                except OSError as error:
+                    if warn_flag >= 3:
+                        print(
+                            f"{Fore.RED}{Style.BRIGHT}WARNING{Style.RESET_ALL}: "
+                            f"{Fore.YELLOW} The program is not able to send packets{Style.RESET_ALL}.\n"
+                            f"{Fore.RED}Error Info{Style.RESET_ALL}= {error}"
+                        )
+                        bye_bye()
+                    else:
+                        continue
+
+    # Start receiving packets from the target
+
+
+                try:
+                    answer.settimeout(5) # answer.timeout = ???
+                    response, device_ip = answer.recvfrom(2048) # response, device_ip = read response
+                    end = time.time()                       # stop timer
+                    rtt = (end - start)*1000 # calculate RTT
+                    print_response (response, device_ip, x, rtt, data )
+                except socket.timeout:
+                    print_response ("*", "*" , x, "*", data )
 
 
 
