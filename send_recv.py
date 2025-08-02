@@ -16,6 +16,7 @@ import time # time to manage a waiting time between sent packets and his answers
 ###################################
 
 from print_response import print_response
+from unpack import unpack
 from bye_bye import bye_bye
 
 ###################################
@@ -122,7 +123,8 @@ def send_recv(data,):
                     response, device_ip = answer.recvfrom(2048) # response, device_ip = read response
                     end = time.time()                       # stop timer
                     rtt = (end - start)*1000 # calculate RTT
-                    print_response (response, device_ip, x, rtt, data )
+                    r_key = unpack(response)            # extract ICMP type,code
+                    print_response (r_key, device_ip, x, rtt, data )
                 except socket.timeout:
                     print_response ("*", "*" , x, "*", data )
 

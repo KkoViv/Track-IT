@@ -114,8 +114,10 @@ def FUNCTION_NAME():
                 # answer.timeout = ???
                 # response, device_ip = read response
                 # stop the timee for the RTT
-                # calculate the RTT 
-                # print_response (response, device, x, RTT, data )
+                # calculate the RTT
+                # r_key = unpack(response)      # unpack response to retrieve Icmp Type,Code
+                    # if the unpack fails the type, code will be ("*")
+                # print_response (r_key, device, x, RTT, data )
             # except socket_time-out
                 # print_response ("*", "*" , x, RTT, data )
 
