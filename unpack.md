@@ -31,8 +31,9 @@ def FUNCTION_NAME(recv_data):
         # retrive data of icmp values in the first 8 byte after the header lenght
         # unpack data in variables i_type, i_code, i_checksum, i_Id, i_seq 
         # ret_value = (i_type, i_code)
-        # return ret_value
+  
     # except:
         # ret_value = ("*", "*")
-        # return ret_value
+    
+    # return ret_value
 
