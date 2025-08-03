@@ -1,5 +1,53 @@
 
-# store_data(Parameters and output of Optional post-run save prompt
+# PROGRAM NAME: track_it
+# FUNCTION NAME: store_data
+# PARAMETERS: the function receives only the data class 
+# PURPOSE: Save the output of performed track_it
 
-# Asks user if they want to save output to a file.
-# store in a file the result of activities stored in a dictionary in the parameters.
+###################################
+# IMPORTED MODULES
+###################################
+
+# import datetime
+
+###################################
+# IMPORTED FUNCTIONS
+###################################
+
+
+###################################
+# CORE FUNCTION
+###################################
+
+
+def FUNCTION_NAME(data):
+	"""
+	The function store data in a files if the user want to keep ip... file name is automatically generate
+	"""
+
+    # create the file with the name is "data.target_ip_today_date.txt
+    # create a variable for the file name
+        
+    # try:    
+        # create the file f = open filename x
+    # exception:
+        # inform user about error
+        # explicitly return
+
+    # try:
+        # with open the file f = open filename a 
+
+            # iterate the data.answer_dict in a for loop
+
+                # append the value for data.answer_dict[x]
+    # except
+        # add a standard line to describe the error
+        # continue
+        
+    # no explicity close the file needed
+    
+    # no return neeeded
+
+
+
+

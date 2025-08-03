@@ -26,7 +26,7 @@ class Parameters:
         self.pad_load = b'ABCDEFGHIJKLMNOP'  # 16-byte fixed padding
         self.TTL_range = []
         self.UDP_port = 50980
-        self.answer_dict = {}
+        self.answer_dict = {0: f"TTL |     HOP IP     |  RTT  | ICMP Type, Code - Definition "}
         self.icmp_dict =  {
             (0, 0): "Echo Reply - No Code Definition",
             (3, 0): "Destination Unreachable - Net Unreachable",
