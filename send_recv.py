@@ -89,6 +89,15 @@ def send_recv(data):
             else:
                 continue
 
+                # Print header every loop (you might want to print this once outside loop instead)
+    print(f"{Fore.GREEN}{Style.BRIGHT}"
+        f"TTL |"
+        f" IP Address       |"
+        f" RTT       |"
+        f" Type-Code-Response"
+        f"{Style.RESET_ALL}"
+        )
+    
     # Start sending and receiving packets to the target
     with sender, answer:
 
@@ -113,15 +122,6 @@ def send_recv(data):
                     bye_bye()
                 else:
                     continue
-
-            # Print header every loop (you might want to print this once outside loop instead)
-            print(f"{Fore.GREEN}{Style.BRIGHT}"
-                  f"TTL |"
-                  f" IP Address       |"
-                  f" RTT       |"
-                  f" Type-Code-Response"
-                  f"{Style.RESET_ALL}"
-                  )
 
             try:
                 answer.settimeout(5) # set timeout for response
