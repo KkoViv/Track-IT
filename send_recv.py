@@ -131,4 +131,4 @@ def send_recv(data):
                 r_key = unpack(response)            # extract ICMP type,code
                 print_response (r_key, device_ip, x, rtt, data )
             except socket.timeout:
-                print_response (("*","*"), "*" , x, "*", data )
+                print_response ("*", "*" , x, "*", data )
