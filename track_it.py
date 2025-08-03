@@ -40,6 +40,7 @@ from bye_bye import bye_bye
 from parameters import parameters
 from interactive import interactive
 from normal_mode import normal_mode
+from store_data import store_data
 
 ###################################
 # MAIN FUNCTION
@@ -82,6 +83,25 @@ def track_it():
 
 
         normal_mode(data)       # enter in the function that retrive data and performs tracking
+
+        while True:
+            store = input(
+                f"{Fore.YELLOW}"
+                "Do you want to save the track results? ("
+                f"{Fore.GREEN}{Style.BRIGHT}Y{Style.RESET_ALL}es or "
+                f"{Fore.GREEN}{Style.BRIGHT}N{Style.RESET_ALL}o )"
+                ).lower()
+            if store == "y":
+                store_data(data)            # launch the store function
+            elif store == "n":
+                break
+            else:
+                print(
+                    f"{Fore.YELLOW}The only valid inputs are {Style.RESET_ALL}"
+                    f"{Fore.GREEN}{Style.BRIGHT}Y{Style.RESET_ALL}es or "
+                    f"{Fore.GREEN}{Style.BRIGHT}N{Style.RESET_ALL}o )"
+                    )
+                continue       
         
         while True:
             new_run = input(

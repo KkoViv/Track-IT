@@ -34,6 +34,16 @@ LOOP boolean while True
 
     CALL normal_mode(parameters) no return
             >>> the function that manage the not interactive mode >>> retrive user input, socket/packet creation inside a for loop inside the TTL range -> output -> save the output
+    
+    LOOP while boolean True
+        ASK user with .lower() if he wants to save result y/n
+        IF Yes
+            CALL store_data
+        ELIF No
+            break
+        ELSE
+            PRINT warning asking right input
+            continue    
 
     LOOP while boolean True
         ASK user with .lower() if he wants to exit or runs another time the program y/n
