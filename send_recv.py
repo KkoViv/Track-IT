@@ -117,6 +117,14 @@ def send_recv(data,):
 
     # Start receiving packets from the target
 
+                print(f"{Fore.GREEN}{Style.BRIGHT}"
+                f"TTL |"
+                f" IP Address       |"
+                f" RTT       |"
+                f" Type-Code-Response"
+                f"{Style.RESET_ALL}"
+                )           
+
 
                 try:
                     answer.settimeout(5) # answer.timeout = ???

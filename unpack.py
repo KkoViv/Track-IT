@@ -44,9 +44,9 @@ def unpack(recv_data):
         ret_value = (i_type, i_code)
 
     except struct.error:
-        ret_value = ("*", "*")
+        ret_value = (99, 99)
     except Exception:
-        ret_value = ("*", "*")
+        ret_value = (99, 99)
 
 
     return ret_value

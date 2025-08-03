@@ -28,16 +28,10 @@ def FUNCTION_NAME(response, device_ip, x, rtt, data):
 
     # init colorama init(autoreset=True)
 
-    # try: 
-    # ihl_value = response[0] & 0x0F    # calculate the value of IHL with & op to drop the version bits
-    # header_len = ihl_value * 4
-    # response = response[header_len:]
-    # icmp_header = response[:8]
-    # i_type, i_code, i_checksum, i_Id, i_seq = struct.unpack('!BBHHH', icmp_header) # unpack in signel variable
-    # r_key = (i_type, i_code) 
-    
     # if r_key in data.icmp_dict
         # icmp_code = use response to retrieve definition from data.icmp_dict
+    # elif r_key == (99, 99)
+        # inform user that we receive a malformed packet frm device_ip, the rtt can be displayed
     # else
         # icmp_code = f"Noted an unexpected response:{r_key}.
 
