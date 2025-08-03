@@ -24,7 +24,7 @@ from bye_bye import bye_bye
 ###################################
 
 
-def send_recv(data,):
+def send_recv(data):
     """
     This function sends n°packets to a target increasing the TTL value for every packets.
 
@@ -43,7 +43,7 @@ def send_recv(data,):
 
     init(autoreset=True)    # reset to default color/mode output
     # define the socket protocol as variable
-    
+
     if data.packet_type == "ICMP":
         s_protocol = socket.IPPROTO_ICMP
         address_tuple = (data.target_ip, 0) # tuple used by socket.sendto(bytes, address)
@@ -70,13 +70,13 @@ def send_recv(data,):
                 continue
 
     # create the receiver socket
-    
+
     warn_flag = 0 # simple counter
-    while True:     # create the sender socket
+    while True:     # create the receiver socket
 
         try:
             warn_flag += 1 # increase warn_flag at every try 
-            answer = socket.socket(socket.AF_INET,socket.SOCK_RAW, socket.IPPROTO_ICMP )  # create the sender socket by data parameters
+            answer = socket.socket(socket.AF_INET,socket.SOCK_RAW, socket.IPPROTO_ICMP )  # create the receiver socket by data parameters
             break
         except OSError as error:
             if warn_flag >= 3:
@@ -89,57 +89,46 @@ def send_recv(data,):
             else:
                 continue
 
-    # Start sending packets to the target
+    # Start sending and receiving packets to the target
+    with sender, answer:
 
-        with sender, answer:
+        warn_flag = 0 # simple counter
 
-            warn_flag = 0 # simple counter
-            
-            for x in range(data.TTL_range[0], data.TTL_range[1] + 1):
-                
-                try:
-                    warn_flag += 1
-                    sender.setsockopt(socket.IPPROTO_IP, socket.IP_TTL, x)
-                    sender.sendto(data.pad_load, address_tuple)#use socket to send the packet
-                    start = time.time() # start the timer for the RTT       
-                    warn_flag = 0 # simple counter
+        for x in range(data.TTL_range[0], data.TTL_range[1] + 1):
 
-                except OSError as error:
-                    if warn_flag >= 3:
-                        print(
-                            f"{Fore.RED}{Style.BRIGHT}WARNING{Style.RESET_ALL}: "
-                            f"{Fore.YELLOW} The program is not able to send packets{Style.RESET_ALL}.\n"
-                            f"{Fore.RED}Error Info{Style.RESET_ALL}= {error}"
-                        )
-                        bye_bye()
-                    else:
-                        continue
+            try:
+                warn_flag += 1
+                sender.setsockopt(socket.IPPROTO_IP, socket.IP_TTL, x)
+                sender.sendto(data.pad_load, address_tuple)  # use socket to send the packet
+                start = time.time() # start the timer for the RTT       
+                warn_flag = 0
 
-    # Start receiving packets from the target
+            except OSError as error:
+                if warn_flag >= 3:
+                    print(
+                        f"{Fore.RED}{Style.BRIGHT}WARNING{Style.RESET_ALL}: "
+                        f"{Fore.YELLOW} The program is not able to send packets{Style.RESET_ALL}.\n"
+                        f"{Fore.RED}Error Info{Style.RESET_ALL}= {error}"
+                    )
+                    bye_bye()
+                else:
+                    continue
 
-                print(f"{Fore.GREEN}{Style.BRIGHT}"
-                f"TTL |"
-                f" IP Address       |"
-                f" RTT       |"
-                f" Type-Code-Response"
-                f"{Style.RESET_ALL}"
-                )           
+            # Print header every loop (you might want to print this once outside loop instead)
+            print(f"{Fore.GREEN}{Style.BRIGHT}"
+                  f"TTL |"
+                  f" IP Address       |"
+                  f" RTT       |"
+                  f" Type-Code-Response"
+                  f"{Style.RESET_ALL}"
+                  )
 
-
-                try:
-                    answer.settimeout(5) # answer.timeout = ???
-                    response, device_ip = answer.recvfrom(2048) # response, device_ip = read response
-                    end = time.time()                       # stop timer
-                    rtt = (end - start)*1000 # calculate RTT
-                    r_key = unpack(response)            # extract ICMP type,code
-                    print_response (r_key, device_ip, x, rtt, data )
-                except socket.timeout:
-                    print_response ("*", "*" , x, "*", data )
-
-
-
-    
-
-
-
-
+            try:
+                answer.settimeout(5) # set timeout for response
+                response, device_ip = answer.recvfrom(2048) # receive response
+                end = time.time()                       # stop timer
+                rtt = (end - start)*1000 # calculate RTT in ms
+                r_key = unpack(response)            # extract ICMP type,code
+                print_response (r_key, device_ip, x, rtt, data )
+            except socket.timeout:
+                print_response ("*", "*" , x, "*", data )
