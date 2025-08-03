@@ -31,18 +31,25 @@ def FUNCTION_NAME(response, device_ip, x, rtt, data):
     # if r_key in data.icmp_dict
         # icmp_code = use response to retrieve definition from data.icmp_dict
     # elif r_key == (99, 99)
-        # inform user that we receive a malformed packet frm device_ip, the rtt can be displayed
+        # icmp_code = f"{Fore.RED}.inform user that we receive a malformed packet frm device_ip, the rtt can be displayed:{r_key}{Style.RESET_ALL}
     # else
-        # icmp_code = f"Noted an unexpected response:{r_key}.
+        # icmp_code = f"{Fore.YELLOW}Noted an unexpected response:{r_key}{Style.RESET_ALL}.
 
 
     # out_str = create a string of output:
-        #X, Device_IP, rtt , data.icmp_dict(response)
+    f"{x:>3} | { device_ip:<15} | {RTT:^8} |  data.icmp_dict(response)"
     # store the string in data.answer_dict with x as key
     # display the string.
     # no return (side effects only)
 
 
+print(f"{Fore.GREEN}{Style.BRIGHT}"
+    f"TTL |"
+    f" IP Address       |"
+    f" RTT       |"
+    f" Type-Code-Response"
+    f"{Style.RESET_ALL}"
+)
 
 
 
