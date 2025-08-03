@@ -34,15 +34,17 @@ def FUNCTION_NAME(data):
         # inform user about error
         # explicitly return
 
-    # try:
-        # with open the file f = open filename a 
-
-            # iterate the data.answer_dict in a for loop
+    
+    # iterate the data.answer_dict in a for loop
+        # try:
+            # with open the file f = open filename a 
 
                 # append the value for data.answer_dict[x]
-    # except
-        # add a standard line to describe the error
-        # continue
+        # except
+            # add a standard line to describe the error
+            # continue
+
+
         
     # no explicity close the file needed
     
