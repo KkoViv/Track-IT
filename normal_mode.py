@@ -49,7 +49,7 @@ def normal_mode(data):
                 )
     # START informative banner 
     print(
-        f"{Fore.GREEN}{Style.BRIGHT}Why choose UDP or ICMP?{Style.RESET_ALL}\n"
+        f"{Fore.GREEN}{Style.BRIGHT}\nWhy choose UDP or ICMP?{Style.RESET_ALL}\n"
         f"Different operating systems handle traceroute probes using different protocols.\n"
         f"Generally:\n"
         f"  > Windows systems use {Fore.CYAN}ICMP echo requests{Style.RESET_ALL} for traceroute.\n"
@@ -82,7 +82,7 @@ def normal_mode(data):
     
     data.TTL_range = [1,30]         # in normal mode the TTL range is fixed
     send_recv(data)                 # call function responsible to perform the tracking
-    store_data(data)                # call the function that display result and store them
+    
 
 
 

@@ -38,7 +38,7 @@ from colorama import Fore, Style, Back, init
 
 from bye_bye import bye_bye
 from parameters import parameters
-from interactive import interactive
+# from interactive import interactive
 from normal_mode import normal_mode
 from store_data import store_data
 

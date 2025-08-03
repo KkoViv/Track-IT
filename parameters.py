@@ -16,7 +16,7 @@
 # Core FUNCTION
 ###################################
 
-class Parameters:
+class parameters:
 
     def __init__(self):
 
