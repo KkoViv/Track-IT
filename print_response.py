@@ -35,7 +35,7 @@ def print_response(r_key, device_ip, x, rtt, data):
         icmp_value = f"{Fore.RED}.Received malformed packet{Style.RESET_ALL}"
     elif r_key == "*":
         icmp_code = ("*", "*")
-        icmp_value = f"{Fore.YELLOW}Noted an unexpected response:{r_key}{Style.RESET_ALL}"
+        icmp_value = f"{Fore.YELLOW}No Response!!!{Style.RESET_ALL}"
     else:
         icmp_code = ("*", "*")
         icmp_value = f"{Fore.YELLOW}Noted an unexpected response:{r_key}{Style.RESET_ALL}"
