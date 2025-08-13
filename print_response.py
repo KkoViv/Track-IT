@@ -41,7 +41,7 @@ def print_response(r_key, device_ip, x, rtt, data):
         icmp_value = f"{Fore.YELLOW}Noted an unexpected response:{r_key}{Style.RESET_ALL}"
 
 
-    out_str = f"{x:>3} | { device_ip:<15} | {rtt:^8} | {icmp_code}, {icmp_value }"
+    out_str = f"{x:>3} | { device_ip:<15}  | {rtt:^8}  | {icmp_code}, {icmp_value }"
     data.answer_dict[x] = out_str   # store the string in data.answer_dict with x as key
     print(out_str)          #display the string.
     # no return (side effects only)
